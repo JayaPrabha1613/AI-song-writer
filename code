@@ -1,0 +1,89 @@
+import streamlit as st
+import random
+
+# Mood → Tone + Example Lines
+mood_data = {
+    "happy": {
+        "tone": "uplifting, joyful",
+        "lines": [
+            "Sunlight dances on my face,",
+            "Every step feels like a song,",
+            "Smiles are blooming everywhere,",
+            "The world feels so alive today,",
+            "Colors shine brighter when I'm with you,"
+        ]
+    },
+    "sad": {
+        "tone": "emotional, reflective",
+        "lines": [
+            "Tears fall softly in the night,",
+            "The silence whispers broken dreams,",
+            "Shadows echo the pain I hide,",
+            "Memories fade but leave their scars,",
+            "Lonely roads keep calling me back,"
+        ]
+    },
+    "romantic": {
+        "tone": "warm, dreamy",
+        "lines": [
+            "Your eyes hold galaxies untold,",
+            "Every heartbeat belongs to you,",
+            "Love wraps around us like the night,",
+            "Your smile is my favorite song,",
+            "Forever feels real when you're near,"
+        ]
+    },
+    "angry": {
+        "tone": "intense, powerful",
+        "lines": [
+            "The fire in me won't rest,",
+            "Broken chains fall to the ground,",
+            "My voice rises against the storm,",
+            "Rage burns brighter than the sun,",
+            "I won't be silenced anymore,"
+        ]
+    },
+    "nostalgic": {
+        "tone": "soft, bittersweet",
+        "lines": [
+            "Old streets carry echoes of us,",
+            "Faded letters still smell like rain,",
+            "Childhood voices linger in the wind,",
+            "Yesterday feels closer than today,",
+            "Time bends when I think of you,"
+        ]
+    },
+    "motivational": {
+        "tone": "strong, inspiring",
+        "lines": [
+            "Rise up, the world awaits,",
+            "Dreams are louder than your fears,",
+            "Every step takes you higher,",
+            "Strength is born in the darkest nights,",
+            "Your fire will light the sky,"
+        ]
+    }
+}
+
+# Song generator
+def generate_song(mood, topic, num_lines):
+    data = mood_data.get(mood.lower(), mood_data["happy"])
+    tone = data["tone"]
+    lines = data["lines"]
+
+    # Randomly pick lines
+    song = "\n".join(random.choices(lines, k=num_lines))
+    return f"✨ Mood: {mood.capitalize()} | Tone: {tone} ✨\n\n{song}"
+
+# Streamlit UI
+st.title("🎵 AI Songwriter")
+st.write("Generate a natural song based on mood, topic, and number of lines.")
+
+mood = st.selectbox("Choose a mood:", list(mood_data.keys()))
+topic = st.text_input("Enter a topic (e.g., love, freedom, journey):", "dreams")
+num_lines = st.number_input("Number of lines:", min_value=2, max_value=12, value=4)
+
+if st.button("Generate Song"):
+    song = generate_song(mood, topic, num_lines)
+    st.subheader("🎶 Your AI-Generated Song 🎶")
+    st.text(song)
